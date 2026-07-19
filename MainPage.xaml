@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GestionEtudiants.MainPage"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource OffBlack}}">
+
+    <Grid RowDefinitions="Auto, *">
+        
+        <!-- Row 0: Banner Header -->
+        <Border Grid.Row="0" Margin="0" StrokeThickness="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{StaticResource Primary}" Offset="0.0" />
+                    <GradientStop Color="{StaticResource Secondary}" Offset="1.0" />
+                </LinearGradientBrush>
+            </Border.Background>
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="0,0,24,24"/>
+            </Border.StrokeShape>
+            
+            <VerticalStackLayout Padding="32,24" Spacing="4">
+                <Label Text="Portail de Gestion des Étudiants" FontSize="26" FontFamily="OpenSansSemibold" TextColor="White"/>
+                <Label Text="Formulaire de saisie d'étudiants, planification des convocations et suivi administratif." FontSize="14" TextColor="#E2E8F0"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Row 1: Scrollable main Grid -->
+        <ScrollView Grid.Row="1" Padding="24" HorizontalScrollBarVisibility="Never" VerticalScrollBarVisibility="Always">
+            <Grid ColumnDefinitions="420, *" ColumnSpacing="24" Margin="0,0,0,20">
+                
+                <!-- Column 0: Left Side - Form Card -->
+                <Border Grid.Column="0" Style="{StaticResource CardBorder}" VerticalOptions="Start">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="Informations de l'Étudiant" FontSize="18" FontFamily="OpenSansSemibold" Margin="0,0,0,8"
+                               TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}"/>
+
+                        <!-- Input: Nom -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Nom" FontSize="12" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}"/>
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="EntryNom" Placeholder="Nom" Margin="0" BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Input: Prenom -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Prénom" FontSize="12" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}"/>
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="EntryPrenom" Placeholder="Prénom" Margin="0" BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Grid for Age & Sexe -->
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="16">
+                            <!-- Input: Age -->
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="Âge" FontSize="12" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}"/>
+                                <Border Style="{StaticResource InputBorder}">
+                                    <Picker x:Name="PickerAge" Title="Sélectionner" Margin="0" BackgroundColor="Transparent"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Input: Sexe -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="Genre / Sexe" FontSize="12" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}"/>
+                                <HorizontalStackLayout Spacing="12" HeightRequest="44" VerticalOptions="Center">
+                                    <RadioButton x:Name="RadioHomme" Content="Homme" GroupName="Sexe" FontSize="13"/>
+                                    <RadioButton x:Name="RadioFemme" Content="Femme" GroupName="Sexe" FontSize="13"/>
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Input: Profile Photo -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Photo de Profil" FontSize="12" FontFamily="OpenSansSemibold" TextColor="{StaticResource Gray500}"/>
+                            <HorizontalStackLayout Spacing="16" VerticalOptions="Center">
+                                <Border StrokeShape="RoundRectangle 40" HeightRequest="80" WidthRequest="80" StrokeThickness="1" 
+                                        Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray900}}">
+                                    <Image x:Name="ImagePhoto" Aspect="AspectFill" HeightRequest="80" WidthRequest="80"/>
+                                </Border>
+                                
+                                <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                                    <Button Text="Choisir Photo" Clicked="OnChoisirPhotoClicked" Style="{StaticResource BtnSecondary}" HeightRequest="36" Padding="12,0"/>
+                                    <Label Text="Fichiers PNG, JPG supportés" FontSize="10" TextColor="{StaticResource Gray400}"/>
+                                </VerticalStackLayout>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- Separator line -->
+                        <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}" Margin="0,8,0,0"/>
+
+                        <!-- Action Buttons Grid -->
+                        <Grid ColumnDefinitions="*, *, *" ColumnSpacing="8" Margin="0,8,0,0">
+                            <Button Grid.Column="0" Text="Ajouter" Clicked="OnAjouterClicked" Style="{StaticResource BtnPrimary}"/>
+                            <Button Grid.Column="1" Text="Modifier" Clicked="OnModifierClicked" Style="{StaticResource BtnSecondary}"/>
+                            <Button Grid.Column="2" Text="Supprimer" Clicked="OnSupprimerClicked" Style="{StaticResource BtnDanger}"/>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Column 1: Right Side - List & Convocation Card -->
+                <Grid Grid.Column="1" RowDefinitions="Auto, *, Auto" RowSpacing="20">
+                    
+                    <!-- Section Header info -->
+                    <VerticalStackLayout Grid.Row="0">
+                        <Label Text="Liste des Étudiants" FontSize="20" FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}"/>
+                        <Label Text="Sélectionnez un étudiant ci-dessous pour le modifier ou cochez-le pour planifier une convocation." FontSize="13" TextColor="{StaticResource Gray500}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Student List container -->
+                    <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="12">
+                        <CollectionView x:Name="CollectionEtudiants" SelectionMode="Single" SelectionChanged="OnEtudiantSelectionne">
+                            <!-- Empty state view -->
+                            <CollectionView.EmptyView>
+                                <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Padding="40" Spacing="12">
+                                    <Label Text="Aucun étudiant dans la base" FontSize="16" FontFamily="OpenSansSemibold" HorizontalTextAlignment="Center"
+                                           TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}"/>
+                                    <Label Text="Saisissez des informations dans le formulaire de gauche puis cliquez sur Ajouter pour commencer." FontSize="13" TextColor="{StaticResource Gray400}" HorizontalTextAlignment="Center"/>
+                                </VerticalStackLayout>
+                            </CollectionView.EmptyView>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border StrokeThickness="1.5" Margin="0,0,0,10" Padding="12" StrokeShape="RoundRectangle 10" 
+                                            Stroke="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}">
+                                        
+                                        <!-- Visual State to highlight selected list item -->
+                                        <VisualStateManager.VisualStateGroups>
+                                            <VisualStateGroup x:Name="CommonStates">
+                                                <VisualState x:Name="Normal">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource SurfaceLight}, Dark={StaticResource SurfaceDark}}"/>
+                                                        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BorderLight}, Dark={StaticResource BorderDark}}"/>
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                                <VisualState x:Name="Selected">
+                                                    <VisualState.Setters>
+                                                        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light=#EEF2FF, Dark=#1E2235}"/>
+                                                        <Setter Property="Stroke" Value="{StaticResource Primary}"/>
+                                                    </VisualState.Setters>
+                                                </VisualState>
+                                            </VisualStateGroup>
+                                        </VisualStateManager.VisualStateGroups>
+
+                                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="16" VerticalOptions="Center">
+                                            <!-- Profile avatar with circular clipping -->
+                                            <Border Grid.Column="0" StrokeShape="RoundRectangle 22" HeightRequest="44" WidthRequest="44" StrokeThickness="0" BackgroundColor="{StaticResource Gray200}">
+                                                <Image Source="{Binding PhotoPath}" Aspect="AspectFill" HeightRequest="44" WidthRequest="44"/>
+                                            </Border>
+
+                                            <!-- Info details -->
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                                <HorizontalStackLayout Spacing="6">
+                                                    <Label Text="{Binding Prenom}" FontSize="15" FontFamily="OpenSansSemibold" TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
+                                                    <Label Text="{Binding Nom}" FontSize="15" FontFamily="OpenSansSemibold" TextColor="{AppThemeBinding Light={StaticResource Black}, Dark={StaticResource White}}"/>
+                                                </HorizontalStackLayout>
+                                                
+                                                <HorizontalStackLayout Spacing="12">
+                                                    <Label Text="{Binding Matricule, StringFormat='ID: #{0}'}" FontSize="12" TextColor="{StaticResource Gray500}" FontFamily="OpenSansSemibold"/>
+                                                    <Label Text="•" FontSize="12" TextColor="{StaticResource Gray400}"/>
+                                                    <Label Text="{Binding Sexe}" FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                                    <Label Text="•" FontSize="12" TextColor="{StaticResource Gray400}"/>
+                                                    <Label Text="{Binding Age, StringFormat='{0} ans'}" FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+
+                                            <!-- Convocation checkbox action -->
+                                            <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="Center" Margin="0,0,4,0">
+                                                <Label Text="Sélection" FontSize="10" TextColor="{StaticResource Gray400}" HorizontalTextAlignment="Center" Margin="0,0,0,2"/>
+                                                <CheckBox IsChecked="{Binding EstSelectionne}" Color="{StaticResource Primary}" HeightRequest="32" WidthRequest="32"/>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Border>
+
+                    <!-- Convocation Panel Card -->
+                    <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="24" VerticalOptions="Center">
+                            <VerticalStackLayout Grid.Column="0" Spacing="6">
+                                <Label Text="Planifier une Convocation Administrative" FontSize="16" FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource MidnightBlue}, Dark={StaticResource White}}"/>
+                                <Label Text="Définissez la date pour les étudiants cochés ci-dessus (jours ouvrés uniquement)." FontSize="12" TextColor="{StaticResource Gray500}"/>
+                                <Border Style="{StaticResource InputBorder}" Margin="0,6,0,0" HeightRequest="44" Padding="12,0">
+                                    <DatePicker x:Name="DatePickerConvocation" Format="dd/MM/yyyy" Margin="0" BackgroundColor="Transparent"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1" Text="Envoyer l'Email" Clicked="OnConvoquerClicked" Style="{StaticResource BtnPrimary}" 
+                                    VerticalOptions="End" HeightRequest="44" Padding="20,0"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+                
+            </Grid>
+        </ScrollView>
+        
+    </Grid>
+
+</ContentPage>
